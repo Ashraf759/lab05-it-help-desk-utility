@@ -1,3 +1,4 @@
+# ITlab5.py
 # IT Help Desk Utility: Collects user info, checks system details,
 # and generates a basic support summary for IT professionals.
 
@@ -32,7 +33,16 @@ def get_user_info():
     else:
         department = "Unknown Department"
 
-    return name, department
+    urgent_choice = input("Is this an urgent issue? (yes/no): ").strip().lower()
+
+    if urgent_choice == "yes":
+        priority = "High"
+        recommendation = "Escalate to support team immediately."
+    else:
+        priority = "Normal"
+        recommendation = "Handle through standard support process."
+
+    return name, department, priority, recommendation
 
 
 def get_system_info():
@@ -47,7 +57,7 @@ def get_system_info():
     return info
 
 
-def print_report(name, department, sys_info):
+def print_report(name, department, priority, recommendation, sys_info):
     """Print a formatted support summary report."""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -57,6 +67,8 @@ def print_report(name, department, sys_info):
     print(f"Technician Run Time : {now}")
     print(f"User Name           : {name}")
     print(f"Department          : {department}")
+    print(f"Priority Level      : {priority}")
+    print(f"Recommendation      : {recommendation}")
     print("-" * 50)
     print("SYSTEM INFORMATION")
     print("-" * 50)
@@ -70,9 +82,9 @@ def print_report(name, department, sys_info):
 
 
 def main():
-    name, department = get_user_info()
+    name, department, priority, recommendation = get_user_info()
     sys_info = get_system_info()
-    print_report(name, department, sys_info)
+    print_report(name, department, priority, recommendation, sys_info)
 
 
 if __name__ == "__main__":
